@@ -1,0 +1,25 @@
+name: Pasar fotos de Supabase a GitHub
+on:
+  schedule:
+    - cron: "0 8 * * 1" # lunes 3:00 a. m. hora Colombia
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: mover-fotos
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==10.4.0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python .github/scripts/mover_fotos.py
+        env:
+          SUPABASE_URL: https://kjzwdawcqhttexrzjjde.supabase.co
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
