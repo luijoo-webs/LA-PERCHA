@@ -2331,13 +2331,12 @@ const ICON = {
    (bucket "productos", carpeta catalogo/). */
 function mediaUrl(src) {
   const s = String(src || "");
-  return S().catalogo?.fotosEnStorage && /^img\/catalogo\//.test(s) ? `${SUPABASE_URL}/storage/v1/object/public/productos/${s.slice(4)}` : s;
+  return s; // las fotos del catálogo se sirven solo desde GitHub (img/catalogo/)
 }
 /* Ruta alternativa de una foto del catálogo: la otra fuente (carpeta img/ ↔ Supabase Storage) */
 function mediaAlt(src) {
   const s = String(src || ""), store = `${SUPABASE_URL}/storage/v1/object/public/productos/`;
-  if (!/^img\/catalogo\//.test(s)) return "";
-  return S().catalogo?.fotosEnStorage ? s : store + s.slice(4);
+  return "";
 }
 function img(src, alt, cls = "", attrs = "") {
   const fb = mediaAlt(src); src = mediaUrl(src);
